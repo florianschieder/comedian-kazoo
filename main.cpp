@@ -136,12 +136,21 @@ public:
     }
 };
 
+std::filesystem::path tellAssetPath()
+{
+    namespace fs = std::filesystem;
+    WCHAR path[MAX_PATH];
+    GetModuleFileNameW(NULL, path, MAX_PATH);
+    const auto whereAmI = fs::path(path).parent_path();
+    return fs::path(whereAmI / "assets");
+}
+
 std::vector<Asset> collectAssets()
 {
     namespace fs = std::filesystem;
 
     auto assets =
-        fs::directory_iterator(fs::path("assets/"))
+        fs::directory_iterator(tellAssetPath())
         | std::views::transform(
             [](const auto& directoryEntry) {
                 return Asset(directoryEntry.path());
