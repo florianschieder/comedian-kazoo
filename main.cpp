@@ -191,9 +191,18 @@ int wWinMain(
     LPWSTR lpCmdLine,
     int nShowCmd)
 {
-    const auto assets = collectAssets();
-    if (assets.size() > 0) {
-        assets[0].play();
+    try {
+        const auto assets = collectAssets();
+        if (assets.size() > 0) {
+            assets[0].play();
+        }
+    }
+    catch (const std::exception& e) {
+        MessageBoxA(
+            GetDesktopWindow(),
+            e.what(),
+            "Comedian Kazoo",
+            MB_OK | MB_ICONERROR);
     }
     return EXIT_SUCCESS;
 }
